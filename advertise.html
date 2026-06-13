@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List Your Property — Sakito Homes</title>
+  <meta name="description" content="List your property with Sakito Homes and reach thousands of qualified buyers and renters. Simple setup, transparent fees, free to get started.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='15' fill='%238B1A1A'/><path d='M15 85V48L50 15L85 48V85H15Z' fill='white'/></svg>">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="logo.png.jpeg" alt="Sakito Homes" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="listings.html">Browse Properties</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="advertise.html" class="active nav-cta">List Your Property</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Browse Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="advertise.html">List Your Property</a></li>
+    </ul>
+    <div class="mobile-actions">
+      <a href="login.html" class="btn btn-outline btn-full">Sign In</a>
+      <a href="register.html" class="btn btn-primary btn-full">Join Free</a>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep">›</span>
+          <span>List Your Property</span>
+        </div>
+        <h1>List Your Property on Sakito Homes</h1>
+        <p>Reach thousands of qualified buyers and renters actively searching for properties. Free to list — we only earn when you successfully sell or let your property.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="advertise-layout">
+
+        <!-- LISTING FORM -->
+        <div class="advertise-form-card">
+          <h2>Submit Your Listing</h2>
+          <p>Fill in the details below to get your property in front of thousands of qualified buyers and renters.</p>
+
+          <div class="step-tabs">
+            <button class="step-tab active" data-step="1">1. Property</button>
+            <button class="step-tab" data-step="2">2. Details</button>
+            <button class="step-tab" data-step="3">3. Pricing</button>
+            <button class="step-tab" data-step="4">4. Photos</button>
+          </div>
+
+          <form id="advertiseForm">
+
+            <!-- Step 1: Property Info -->
+            <div class="form-step active" id="step1">
+              <div class="form-group">
+                <label class="form-label">Property Name <span class="req">*</span></label>
+                <input type="text" class="form-control" placeholder="e.g. Maple Garden Suite" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Property Type <span class="req">*</span></label>
+                <select class="form-control" required>
+                  <option value="">Select type…</option>
+                  <option>Entire Apartment</option>
+                  <option>Entire House</option>
+                  <option>Entire Villa</option>
+                  <option>Entire Cottage</option>
+                  <option>Private Room</option>
+                  <option>Studio</option>
+                  <option>Shared Room</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Location / Area <span class="req">*</span></label>
+                  <input type="text" class="form-control" placeholder="e.g. Milimani, Nakuru" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Full Address <span class="req">*</span></label>
+                  <input type="text" class="form-control" placeholder="Street, area, county" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Short Description <span class="req">*</span></label>
+                <textarea class="form-control" placeholder="Describe your property in a few sentences — what makes it special?" required></textarea>
+              </div>
+              <div class="form-nav">
+                <span></span>
+                <button type="button" class="btn btn-primary" onclick="goToStep(2)">Next: Details →</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Details -->
+            <div class="form-step" id="step2">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Bedrooms <span class="req">*</span></label>
+                  <select class="form-control" required>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5+</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bathrooms <span class="req">*</span></label>
+                  <select class="form-control" required>
+                    <option>1</option><option>2</option><option>3</option><option>4+</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Max Guests <span class="req">*</span></label>
+                  <select class="form-control" required>
+                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                    <option>5</option><option>6</option><option>7</option><option>8+</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Property Size</label>
+                  <input type="text" class="form-control" placeholder="e.g. 80 m²">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Amenities (select all that apply)</label>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+                  <label class="form-check"><input type="checkbox"> <span>WiFi</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>Kitchen</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>Parking</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>Swimming Pool</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>Air Conditioning</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>TV</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>Garden</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>BBQ</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>Washing Machine</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>Security Guard</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>Fireplace</span></label>
+                  <label class="form-check"><input type="checkbox"> <span>Generator Backup</span></label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">House Rules</label>
+                <textarea class="form-control" placeholder="e.g. No smoking, no pets, quiet hours after 10pm…"></textarea>
+              </div>
+              <div class="form-nav">
+                <button type="button" class="btn btn-outline" onclick="goToStep(1)">← Back</button>
+                <button type="button" class="btn btn-primary" onclick="goToStep(3)">Next: Pricing →</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Pricing -->
+            <div class="form-step" id="step3">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Price per Night (KES) <span class="req">*</span></label>
+                  <input type="number" class="form-control" placeholder="e.g. 3500" min="500" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Price per Week (KES)</label>
+                  <input type="number" class="form-control" placeholder="e.g. 21000" min="3000">
+                  <div class="form-hint">Leave blank to auto-calculate (7 × nightly rate)</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Price per Month (KES)</label>
+                  <input type="number" class="form-control" placeholder="e.g. 70000" min="10000">
+                  <div class="form-hint">Leave blank to auto-calculate (30 × nightly rate)</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Price per Year (KES)</label>
+                  <input type="number" class="form-control" placeholder="e.g. 750000" min="100000">
+                  <div class="form-hint">Leave blank to auto-calculate (365 × nightly rate)</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cleaning Fee (KES)</label>
+                <input type="number" class="form-control" placeholder="e.g. 500" min="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bills Included?</label>
+                <select class="form-control">
+                  <option>Yes — water & electricity included</option>
+                  <option>Partially — water included only</option>
+                  <option>No — guest pays separately</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Minimum Stay Duration</label>
+                <select class="form-control">
+                  <option>1 night</option>
+                  <option>2 nights</option>
+                  <option>3 nights</option>
+                  <option>1 week</option>
+                  <option>1 month</option>
+                </select>
+              </div>
+              <div class="form-nav">
+                <button type="button" class="btn btn-outline" onclick="goToStep(2)">← Back</button>
+                <button type="button" class="btn btn-primary" onclick="goToStep(4)">Next: Photos →</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Photos & Submit -->
+            <div class="form-step" id="step4">
+              <div class="form-group">
+                <label class="form-label">Property Photos <span class="req">*</span></label>
+                <label class="upload-area" for="photoUpload">
+                  <div class="upload-icon"><i class="fas fa-camera"></i></div>
+                  <h4>Upload Property Photos</h4>
+                  <p>Drag & drop or click to select. Upload at least 5 high-quality photos.<br>JPG, PNG or WEBP · Max 10MB each</p>
+                  <input type="file" id="photoUpload" multiple accept="image/*">
+                </label>
+                <div class="form-hint">Good photos = more bookings. Show: exterior, living area, bedrooms, kitchen, bathroom.</div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Your Full Name <span class="req">*</span></label>
+                  <input type="text" class="form-control" placeholder="First and last name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number <span class="req">*</span></label>
+                  <input type="tel" class="form-control" placeholder="+254 7XX XXX XXX" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address <span class="req">*</span></label>
+                <input type="email" class="form-control" placeholder="your@email.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-check">
+                  <input type="checkbox" required>
+                  <span>I confirm that I am the owner or authorised agent of this property and agree to Sakito Homes's <a href="#" style="color:var(--orange);">Terms of Service</a> and <a href="#" style="color:var(--orange);">Commission Policy</a>.</span>
+                </label>
+              </div>
+              <div class="form-nav">
+                <button type="button" class="btn btn-outline" onclick="goToStep(3)">← Back</button>
+                <button type="submit" class="btn btn-orange btn-lg">Submit Listing →</button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- SIDE INFO -->
+        <div class="advertise-info">
+          <h3>Why List with Sakito Homes?</h3>
+
+          <div class="info-benefit">
+            <div class="benefit-icon"><i class="fas fa-users"></i></div>
+            <div>
+              <h4>Reach More Clients</h4>
+              <p>Thousands of qualified buyers and renters browse Sakito Homes monthly, looking for exactly what you offer.</p>
+            </div>
+          </div>
+          <div class="info-benefit">
+            <div class="benefit-icon"><i class="fas fa-gift"></i></div>
+            <div>
+              <h4>Free to List</h4>
+              <p>Creating a listing costs nothing. There are no monthly fees, no setup costs, and no hidden charges.</p>
+            </div>
+          </div>
+          <div class="info-benefit">
+            <div class="benefit-icon"><i class="fas fa-chart-bar"></i></div>
+            <div>
+              <h4>Your Dashboard</h4>
+              <p>Manage bookings, track earnings, update availability, and respond to guests from one simple panel.</p>
+            </div>
+          </div>
+          <div class="info-benefit">
+            <div class="benefit-icon"><i class="fas fa-lock"></i></div>
+            <div>
+              <h4>Secure Payments</h4>
+              <p>Earnings are paid directly to your M-Pesa or bank account within 24 hours of guest check-in.</p>
+            </div>
+          </div>
+          <div class="info-benefit">
+            <div class="benefit-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Dedicated Host Support</h4>
+              <p>Our local team is here to help you set up, handle queries, and grow your bookings.</p>
+            </div>
+          </div>
+
+          <div class="commission-box">
+            <h3>Our Commission</h3>
+            <p>We only earn when you earn. Our model is transparent and fair.</p>
+            <div class="commission-rate">8% <span>per booking</span></div>
+            <p>For every booking made through Sakito Homes, we charge a flat 8% commission on the total booking amount — deducted automatically before payout.</p>
+            <ul>
+              <li>No monthly fees or subscriptions</li>
+              <li>No listing fees</li>
+              <li>Commission only on confirmed bookings</li>
+              <li>Instant M-Pesa or bank payout</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:24px; padding:20px; background:var(--bg-alt); border-radius:var(--radius-lg); border:1px solid var(--border);">
+            <h4 style="margin-bottom:10px;">Already Listed?</h4>
+            <p style="font-size:13.5px; margin-bottom:14px;">Sign in to manage your existing listings, update pricing, or view your bookings.</p>
+            <a href="login.html" class="btn btn-outline btn-full">Sign In to Dashboard</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /page-wrapper -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><img src="logo.png.jpeg" alt="Sakito Homes" class="logo-img"></a>
+          <p>Kenya's trusted real estate agency and property management firm.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://wa.me/254726451414" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>For Clients</h4>
+          <ul>
+            <li><a href="listings.html">Browse Listings</a></li>
+            <li><a href="register.html">Create Account</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>For Landlords</h4>
+          <ul>
+            <li><a href="advertise.html">List Your Property</a></li>
+            <li><a href="about.html">Commission Info</a></li>
+            <li><a href="contact.html">Host Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sakito Homes. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="contact.html">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Multi-step form
+    function goToStep(step) {
+      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('step' + step).classList.add('active');
+      document.querySelector(`.step-tab[data-step="${step}"]`).classList.add('active');
+      window.scrollTo({ top: document.querySelector('.advertise-form-card').offsetTop - 90, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.step-tab').forEach(tab => {
+      tab.addEventListener('click', () => goToStep(tab.dataset.step));
+    });
+
+    document.getElementById('advertiseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('🎉 Your listing has been submitted! Our team will review it within 24 hours and contact you at the email provided. Welcome to Sakito Homes!');
+    });
+
+    // Photo upload preview
+    document.getElementById('photoUpload').addEventListener('change', function() {
+      if (this.files.length > 0) {
+        document.querySelector('.upload-area p').textContent = `${this.files.length} photo(s) selected`;
+      }
+    });
+  </script>
+</body>
+</html>

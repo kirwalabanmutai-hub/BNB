@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Sakito Homes</title>
+  <meta name="description" content="Sign in to your Sakito Homes account to manage your listings, saved properties, and access your dashboard.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='15' fill='%238B1A1A'/><path d='M15 85V48L50 15L85 48V85H15Z' fill='white'/></svg>">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="logo.png.jpeg" alt="Sakito Homes" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="listings.html">Browse Properties</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="advertise.html" class="nav-cta">List Your Property</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm active">Sign In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Browse Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="advertise.html">List Your Property</a></li>
+    </ul>
+    <div class="mobile-actions">
+      <a href="login.html" class="btn btn-outline btn-full">Sign In</a>
+      <a href="register.html" class="btn btn-primary btn-full">Join Free</a>
+    </div>
+  </div>
+
+  <div class="auth-page">
+    <div class="auth-card">
+
+      <div class="auth-logo">
+        <a href="index.html" class="logo">
+          <img src="logo.png.jpeg" alt="Sakito Homes" class="logo-img" style="height:60px;">
+        </a>
+      </div>
+
+      <h1>Welcome back</h1>
+      <p>Sign in to manage your bookings and saved listings.</p>
+
+      <div class="social-login">
+        <button class="social-btn">
+          <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#4285F4" d="M47.5 24.6c0-1.6-.1-3.1-.4-4.6H24v8.7h13.2c-.6 3-2.3 5.5-4.9 7.2v6h7.9c4.6-4.3 7.3-10.6 7.3-17.3z"/><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.9-6c-2.2 1.5-5 2.3-8.1 2.3-6.2 0-11.5-4.2-13.4-9.9H2.5v6.2C6.5 43.1 14.8 48 24 48z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6v-6.2H2.5C.9 16.6 0 20.2 0 24s.9 7.4 2.5 10.8l8.1-6.2z"/><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.5l6.8-6.8C35.9 2.3 30.5 0 24 0 14.8 0 6.5 4.9 2.5 13.2l8.1 6.2C12.5 13.7 17.8 9.5 24 9.5z"/></svg>
+          Continue with Google
+        </button>
+        <button class="social-btn">
+          <i class="fab fa-facebook-f"></i>
+          Continue with Facebook
+        </button>
+      </div>
+
+      <div class="auth-divider">
+        <span>or sign in with email</span>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="display:flex; justify-content:space-between; align-items:center;">
+            Password
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </label>
+          <div class="password-input">
+            <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+            <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword', this)">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox">
+            <span style="font-size:13.5px; color:var(--mid);">Remember me for 30 days</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In</button>
+      </form>
+
+      <div class="auth-switch">
+        Don't have an account? <a href="register.html">Create one free →</a>
+      </div>
+
+      <div style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border); text-align:center;">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Are you a host?</p>
+        <a href="advertise.html" class="btn btn-outline btn-full btn-sm">List Your Property →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Sign in successful! (Demo mode — redirecting to home)');
+      window.location.href = 'index.html';
+    });
+
+    document.querySelectorAll('.social-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('Social login coming soon. Please use email for now.');
+      });
+    });
+  </script>
+</body>
+</html>

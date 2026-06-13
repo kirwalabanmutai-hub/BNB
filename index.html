@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sakito Homes — Realtors & Property Managers</title>
+  <meta name="description" content="Sakito Homes — Kenya's trusted real estate agency. We help you find the perfect property solution that meets your needs and budget.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='15' fill='%238B1A1A'/><path d='M15 85V48L50 15L85 48V85H15Z' fill='white'/></svg>">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="logo.png.jpeg" alt="Sakito Homes" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="listings.html">Browse Properties</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="advertise.html" class="nav-cta">List Your Property</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Browse Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="advertise.html">List Your Property</a></li>
+    </ul>
+    <div class="mobile-actions">
+      <a href="login.html" class="btn btn-outline btn-full">Sign In</a>
+      <a href="register.html" class="btn btn-primary btn-full">Join Free</a>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-gradient"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-eyebrow">✦ Kenya's Trusted Real Estate Agency</div>
+          <h1 class="hero-title">Find Your Perfect <span>Property Solution</span> That Meets Your Needs and Budget</h1>
+          <p class="hero-subtitle">Helping you buy, sell, rent or manage property across Nakuru, Naivasha, and the Rift Valley. Expert realtors with local knowledge and proven results.</p>
+
+          <form id="heroSearchForm">
+            <div class="search-box">
+              <div class="search-field">
+                <label for="searchLocation">Location</label>
+                <input type="text" id="searchLocation" placeholder="Nakuru, Lake Nakuru, Naivasha…">
+              </div>
+              <div class="search-field">
+                <label for="searchCheckin">Check-in</label>
+                <input type="date" id="searchCheckin">
+              </div>
+              <div class="search-field">
+                <label for="searchCheckout">Check-out</label>
+                <input type="date" id="searchCheckout">
+              </div>
+              <div class="search-field">
+                <label for="searchGuests">Guests</label>
+                <select id="searchGuests">
+                  <option value="">Any</option>
+                  <option value="1">1 guest</option>
+                  <option value="2">2 guests</option>
+                  <option value="4">4 guests</option>
+                  <option value="6">6+ guests</option>
+                </select>
+              </div>
+              <button type="submit" class="search-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                Search
+              </button>
+            </div>
+          </form>
+
+          <div class="hero-tags">
+            <span>Popular:</span>
+            <span class="hero-tag" data-location="Lake Nakuru"><i class="fas fa-binoculars"></i> Lake Nakuru</span>
+            <span class="hero-tag" data-location="Milimani"><i class="fas fa-house"></i> Milimani</span>
+            <span class="hero-tag" data-location="Naivasha"><i class="fas fa-leaf"></i> Naivasha</span>
+            <span class="hero-tag" data-location="CBD"><i class="fas fa-city"></i> CBD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="container">
+        <div class="stats-inner">
+          <div class="stat-item">
+            <div class="stat-number" data-target="320" data-suffix="+">320+</div>
+            <div class="stat-label">BnB Listings</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="4800" data-suffix="+">4,800+</div>
+            <div class="stat-label">Happy Guests</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="18">18</div>
+            <div class="stat-label">Locations</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="98" data-suffix="%">98%</div>
+            <div class="stat-label">Guest Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURED LISTINGS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Top Picks</span>
+          <h2 class="section-title">Featured Properties</h2>
+          <p class="section-subtitle">Hand-selected properties loved by our clients, offering exceptional comfort and value.</p>
+        </div>
+        <div class="grid-3" id="featuredListings">
+          <!-- Rendered by home.js -->
+        </div>
+        <div class="section-action">
+          <a href="listings.html" class="btn btn-outline btn-lg">View All Listings →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label">Explore</span>
+          <h2 class="section-title">Top Destinations</h2>
+          <p class="section-subtitle">From serene lakesides to vibrant town centres — find your ideal backdrop.</p>
+        </div>
+        <div class="destinations-grid">
+          <a href="listings.html?location=Lake+Nakuru" class="destination-card">
+            <img src="https://picsum.photos/seed/dest1/400/533" alt="Lake Nakuru">
+            <div class="destination-overlay"></div>
+            <div class="destination-info">
+              <div class="destination-name">Lake Nakuru</div>
+              <div class="destination-count">42 properties</div>
+            </div>
+          </a>
+          <a href="listings.html?location=Naivasha" class="destination-card">
+            <img src="https://picsum.photos/seed/dest2/400/533" alt="Naivasha">
+            <div class="destination-overlay"></div>
+            <div class="destination-info">
+              <div class="destination-name">Naivasha</div>
+              <div class="destination-count">38 properties</div>
+            </div>
+          </a>
+          <a href="listings.html?location=Milimani" class="destination-card">
+            <img src="https://picsum.photos/seed/dest3/400/533" alt="Milimani">
+            <div class="destination-overlay"></div>
+            <div class="destination-info">
+              <div class="destination-name">Milimani</div>
+              <div class="destination-count">56 properties</div>
+            </div>
+          </a>
+          <a href="listings.html?location=CBD" class="destination-card">
+            <img src="https://picsum.photos/seed/dest4/400/533" alt="Nakuru CBD">
+            <div class="destination-overlay"></div>
+            <div class="destination-info">
+              <div class="destination-name">Nakuru CBD</div>
+              <div class="destination-count">29 properties</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label">Simple Process</span>
+          <h2 class="section-title">How Sakito Homes Works</h2>
+          <p class="section-subtitle">Finding your perfect property solution is straightforward with our experienced team.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-icon"><i class="fas fa-magnifying-glass"></i></div>
+            <div class="step-num">Step 01</div>
+            <h3>Search & Discover</h3>
+            <p>Browse verified property listings across Nakuru and the Rift Valley. Filter by location, price, type, and size to find your ideal property.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon"><i class="fas fa-handshake"></i></div>
+            <div class="step-num">Step 02</div>
+            <h3>Consult Our Agents</h3>
+            <p>Speak with our experienced realtors. We'll guide you through viewings, negotiations, and all paperwork to secure your property confidently.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon"><i class="fas fa-house"></i></div>
+            <div class="step-num">Step 03</div>
+            <h3>Move In & Thrive</h3>
+            <p>Take possession of your new property with full support from our team. We continue to assist with property management long after the handover.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY NAKARUNEST -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label">Why Choose Us</span>
+          <h2 class="section-title">The Sakito Homes Advantage</h2>
+        </div>
+        <div class="grid-4">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-circle-check"></i></div>
+            <h4>Verified Properties</h4>
+            <p>Every listing is personally inspected and verified by our team before going live.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-lock"></i></div>
+            <h4>Secure Booking</h4>
+            <p>Your payments and personal data are protected with bank-level encryption.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-headset"></i></div>
+            <h4>24/7 Support</h4>
+            <p>Our local support team is always available to assist guests and hosts alike.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-tag"></i></div>
+            <h4>Best Price Promise</h4>
+            <p>Find a lower rate elsewhere? We'll match it. Guaranteed best prices on every booking.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-label">Reviews</span>
+          <h2 class="section-title">What Our Guests Say</h2>
+        </div>
+        <div class="grid-3">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Absolutely wonderful experience. The Lakeview Villa exceeded every expectation — stunning views, immaculate rooms, and a host who made us feel right at home."</p>
+            <div class="testimonial-author">
+              <img class="author-avatar" src="https://picsum.photos/seed/rev1/80/80" alt="Sarah M.">
+              <div>
+                <div class="author-name">Sarah Mwangi</div>
+                <div class="author-role">Nairobi · Family traveller</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Sakito Homes made finding the right rental so easy. Their team walked us through everything and found us a great deal. We'll definitely use them again."</p>
+            <div class="testimonial-author">
+              <img class="author-avatar" src="https://picsum.photos/seed/rev2/80/80" alt="James K.">
+              <div>
+                <div class="author-name">James Kamau</div>
+                <div class="author-role">Eldoret · Business traveller</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★☆</div>
+            <p class="testimonial-text">"Listed my property with Sakito Homes and found a reliable tenant within two weeks. Professional service, fair rates, and excellent follow-up. Highly recommended!"</p>
+            <div class="testimonial-author">
+              <img class="author-avatar" src="https://picsum.photos/seed/rev3/80/80" alt="Grace W.">
+              <div>
+                <div class="author-name">Grace Wanjiku</div>
+                <div class="author-role">Nakuru · Property Owner</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+      <div class="container">
+        <h2>Own a Property? List It with Sakito Homes</h2>
+        <p>Join hundreds of property owners who trust Sakito Homes. List your property and reach thousands of qualified buyers and renters looking for their perfect solution.</p>
+        <div class="cta-actions">
+          <a href="advertise.html" class="btn btn-outline-white btn-lg">List Your Property →</a>
+          <a href="about.html" class="btn btn-outline-white btn-lg">Learn How It Works</a>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /page-wrapper -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="logo.png.jpeg" alt="Sakito Homes" class="logo-img">
+          </a>
+          <p>Kenya's trusted real estate agency — helping you find, sell, rent, and manage properties across Nakuru and the Rift Valley region.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://wa.me/254726451414" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>For Clients</h4>
+          <ul>
+            <li><a href="listings.html">Browse Listings</a></li>
+            <li><a href="listings.html?type=villa">Villas</a></li>
+            <li><a href="listings.html?type=apartment">Apartments</a></li>
+            <li><a href="listings.html?type=cottage">Cottages</a></li>
+            <li><a href="register.html">Create Account</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>For Landlords</h4>
+          <ul>
+            <li><a href="advertise.html">List Your Property</a></li>
+            <li><a href="about.html#commission">Commission Info</a></li>
+            <li><a href="about.html#how-it-works">How It Works</a></li>
+            <li><a href="contact.html">Host Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sakito Homes. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+          <a href="contact.html">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/listings-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
