@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sakito Homes — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="../logo.png.jpeg" alt="Sakito Homes" onerror="this.style.display='none'">
+      <h1>Sakito Homes</h1>
+      <p>Admin Dashboard</p>
+    </div>
+    <form id="loginForm" class="login-form">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Username</label>
+        <input type="text" id="loginUser" placeholder="admin" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
+          <button type="button" class="pw-toggle" onclick="togglePw()"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div id="loginError" class="login-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+        <span>Sign In</span><i class="fas fa-arrow-right"></i>
+      </button>
+    </form>
+    <p class="login-hint"><i class="fas fa-info-circle"></i> Default: <strong>admin</strong> / <strong>admin123</strong></p>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="dashboard" class="dashboard hidden">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+      <img src="../logo.png.jpeg" alt="Logo" onerror="this.style.display='none'">
+      <div>
+        <span class="brand-name">Sakito Homes</span>
+        <span class="brand-sub">Admin Panel</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="#" class="nav-link active" data-section="overview">
+          <i class="fas fa-gauge-high"></i><span>Overview</span></a></li>
+        <li><a href="#" class="nav-link" data-section="properties">
+          <i class="fas fa-building"></i><span>Properties</span>
+          <span class="nav-badge" id="propCount">0</span></a></li>
+        <li><a href="#" class="nav-link" data-section="content">
+          <i class="fas fa-pen-to-square"></i><span>Content</span></a></li>
+        <li><a href="#" class="nav-link" data-section="bookings">
+          <i class="fas fa-calendar-check"></i><span>Bookings</span>
+          <span class="nav-badge badge-orange" id="bookingCount">0</span></a></li>
+        <li><a href="#" class="nav-link" data-section="media">
+          <i class="fas fa-images"></i><span>Media Library</span></a></li>
+        <li><a href="#" class="nav-link" data-section="settings">
+          <i class="fas fa-gear"></i><span>Settings</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank" class="sidebar-link">
+        <i class="fas fa-external-link-alt"></i><span>View Website</span>
+      </a>
+      <button id="logoutBtn" class="sidebar-link sidebar-logout">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- Main Area -->
+  <div class="main-area">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button id="sidebarToggle" class="topbar-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="topbar-breadcrumb">
+        <span id="pageTitle">Overview</span>
+      </div>
+      <div class="topbar-right">
+        <a href="../index.html" target="_blank" class="topbar-icon-btn" title="View Website">
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <div class="topbar-user">
+          <div class="user-avatar">A</div>
+          <span class="user-name">Admin</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Sections -->
+    <main class="content-area">
+
+      <!-- ===== OVERVIEW ===== -->
+      <section id="section-overview" class="section active">
+        <div class="section-header">
+          <div>
+            <h2>Dashboard Overview</h2>
+            <p class="section-desc">Welcome back! Here's what's happening.</p>
+          </div>
+          <div class="header-actions">
+            <span class="date-badge"><i class="fas fa-calendar"></i> <span id="currentDate"></span></span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-blue">
+            <div class="stat-icon"><i class="fas fa-building"></i></div>
+            <div class="stat-body">
+              <div class="stat-num" id="statProps">--</div>
+              <div class="stat-label">Total Properties</div>
+            </div>
+            <div class="stat-trend"><i class="fas fa-arrow-up"></i> Active</div>
+          </div>
+          <div class="stat-card stat-green">
+            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="stat-body">
+              <div class="stat-num" id="statBookings">--</div>
+              <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-trend"><i class="fas fa-clock"></i> All time</div>
+          </div>
+          <div class="stat-card stat-orange">
+            <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+            <div class="stat-body">
+              <div class="stat-num" id="statPending">--</div>
+              <div class="stat-label">Pending Bookings</div>
+            </div>
+            <div class="stat-trend"><i class="fas fa-exclamation"></i> Needs action</div>
+          </div>
+          <div class="stat-card stat-purple">
+            <div class="stat-icon"><i class="fas fa-images"></i></div>
+            <div class="stat-body">
+              <div class="stat-num" id="statImages">--</div>
+              <div class="stat-label">Media Files</div>
+            </div>
+            <div class="stat-trend"><i class="fas fa-upload"></i> Uploaded</div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-calendar-alt"></i> Recent Bookings</h3>
+              <button class="btn-link" onclick="Admin.showSection('bookings')">View all →</button>
+            </div>
+            <div id="recentBookingsList" class="empty-state">
+              <i class="fas fa-inbox"></i><p>No bookings yet</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+            </div>
+            <div class="quick-actions-grid">
+              <button class="qa-btn" onclick="Admin.showSection('properties');Admin.openPropertyModal()">
+                <i class="fas fa-plus-circle"></i><span>Add Property</span>
+              </button>
+              <button class="qa-btn" onclick="Admin.showSection('content')">
+                <i class="fas fa-pen-to-square"></i><span>Edit Content</span>
+              </button>
+              <button class="qa-btn" onclick="Admin.showSection('media')">
+                <i class="fas fa-cloud-upload-alt"></i><span>Upload Images</span>
+              </button>
+              <button class="qa-btn" onclick="Admin.showSection('bookings')">
+                <i class="fas fa-list-check"></i><span>View Bookings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-star"></i> Featured Properties</h3>
+            <button class="btn-link" onclick="Admin.showSection('properties')">Manage →</button>
+          </div>
+          <div id="featuredPropsList" class="featured-props-row"></div>
+        </div>
+      </section>
+
+      <!-- ===== PROPERTIES ===== -->
+      <section id="section-properties" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Properties</h2>
+            <p class="section-desc">Manage your property listings</p>
+          </div>
+          <button class="btn btn-primary" id="addPropertyBtn">
+            <i class="fas fa-plus"></i> Add Property
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="propSearch" placeholder="Search properties...">
+          </div>
+          <select id="propTypeFilter">
+            <option value="">All Types</option>
+            <option value="Entire Apartment">Apartment</option>
+            <option value="Entire Villa">Villa</option>
+            <option value="Entire House">House</option>
+            <option value="Private Room">Room</option>
+            <option value="Studio">Studio</option>
+            <option value="Entire Cottage">Cottage</option>
+          </select>
+          <select id="propStatusFilter">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div id="propertiesGrid" class="admin-props-grid"></div>
+      </section>
+
+      <!-- ===== CONTENT ===== -->
+      <section id="section-content" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Website Content</h2>
+            <p class="section-desc">Edit your website text, images, and information</p>
+          </div>
+        </div>
+
+        <div class="content-tabs">
+          <button class="ctab active" data-tab="hero"><i class="fas fa-home"></i> Hero</button>
+          <button class="ctab" data-tab="stats"><i class="fas fa-chart-bar"></i> Stats</button>
+          <button class="ctab" data-tab="testimonials"><i class="fas fa-quote-left"></i> Testimonials</button>
+          <button class="ctab" data-tab="contact"><i class="fas fa-phone"></i> Contact</button>
+        </div>
+
+        <!-- Hero Tab -->
+        <div class="tab-pane active" id="tab-hero">
+          <div class="card">
+            <div class="card-header"><h3>Hero Section</h3></div>
+            <form id="heroForm" class="content-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Main Title</label>
+                  <input type="text" id="heroTitle" placeholder="Find Your Perfect Home Away From Home">
+                </div>
+                <div class="form-group">
+                  <label>Subtitle / Tagline</label>
+                  <input type="text" id="heroSubtitle" placeholder="Kenya's Trusted Real Estate Agency">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>CTA Button Text</label>
+                  <input type="text" id="heroCta" placeholder="Explore Properties">
+                </div>
+                <div class="form-group">
+                  <label>CTA Link</label>
+                  <input type="text" id="heroCtaLink" placeholder="listings.html">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Hero Background Image URL <small>(leave empty for default)</small></label>
+                <div class="input-with-btn">
+                  <input type="text" id="heroImage" placeholder="https://... or /uploads/image.jpg">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="Admin.pickImage('heroImage')">
+                    <i class="fas fa-image"></i> Pick
+                  </button>
+                </div>
+                <img id="heroImagePreview" class="img-preview hidden" src="" alt="Preview">
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Hero</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Stats Tab -->
+        <div class="tab-pane" id="tab-stats">
+          <div class="card">
+            <div class="card-header"><h3>Homepage Statistics</h3></div>
+            <form id="statsForm" class="content-form">
+              <div class="stats-editor-grid" id="statsEditor"></div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Stats</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Testimonials Tab -->
+        <div class="tab-pane" id="tab-testimonials">
+          <div class="card">
+            <div class="card-header">
+              <h3>Testimonials</h3>
+              <button type="button" class="btn btn-primary btn-sm" onclick="Admin.openTestimonialModal()">
+                <i class="fas fa-plus"></i> Add
+              </button>
+            </div>
+            <div id="testimonialsEditor" class="testimonials-list"></div>
+          </div>
+        </div>
+
+        <!-- Contact Tab -->
+        <div class="tab-pane" id="tab-contact">
+          <div class="card">
+            <div class="card-header"><h3>Contact Information</h3></div>
+            <form id="contactForm" class="content-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label><i class="fas fa-phone"></i> Phone Number</label>
+                  <input type="text" id="contactPhone" placeholder="+254726451414">
+                </div>
+                <div class="form-group">
+                  <label><i class="fab fa-whatsapp"></i> WhatsApp Number</label>
+                  <input type="text" id="contactWhatsapp" placeholder="254726451414">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label><i class="fas fa-envelope"></i> Email Address</label>
+                  <input type="email" id="contactEmail" placeholder="info@sakitohomes.co.ke">
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-location-dot"></i> Address</label>
+                  <input type="text" id="contactAddress" placeholder="Nakuru, Kenya">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Contact</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BOOKINGS ===== -->
+      <section id="section-bookings" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Bookings</h2>
+            <p class="section-desc">Manage booking requests</p>
+          </div>
+          <div class="booking-stats">
+            <span class="bstat" id="bstatAll">All: 0</span>
+            <span class="bstat bstat-orange" id="bstatPending">Pending: 0</span>
+            <span class="bstat bstat-green" id="bstatConfirmed">Confirmed: 0</span>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="bookingFilterTabs">
+          <button class="ftab active" data-filter="all">All</button>
+          <button class="ftab" data-filter="pending">Pending</button>
+          <button class="ftab" data-filter="confirmed">Confirmed</button>
+          <button class="ftab" data-filter="cancelled">Cancelled</button>
+        </div>
+
+        <div class="card">
+          <div class="table-responsive">
+            <table class="data-table" id="bookingsTable">
+              <thead>
+                <tr>
+                  <th>Guest</th>
+                  <th>Property</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Guests</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsBody">
+                <tr><td colspan="8" class="empty-row"><i class="fas fa-inbox"></i> No bookings found</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MEDIA ===== -->
+      <section id="section-media" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Media Library</h2>
+            <p class="section-desc">Upload and manage your images</p>
+          </div>
+          <button class="btn btn-primary" onclick="document.getElementById('mediaFileInput').click()">
+            <i class="fas fa-upload"></i> Upload Images
+          </button>
+        </div>
+
+        <div class="upload-zone" id="uploadZone">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <h3>Drop images here</h3>
+          <p>or click to browse files</p>
+          <span class="upload-hint">Supports: JPG, PNG, GIF, WebP (max 8MB each)</span>
+          <input type="file" id="mediaFileInput" accept="image/*" multiple hidden>
+        </div>
+
+        <div class="media-toolbar">
+          <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="mediaSearch" placeholder="Search images...">
+          </div>
+          <span id="mediaCount" class="media-count">0 images</span>
+        </div>
+
+        <div id="mediaGrid" class="media-grid"></div>
+      </section>
+
+      <!-- ===== SETTINGS ===== -->
+      <section id="section-settings" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Settings</h2>
+            <p class="section-desc">Configure your site and admin settings</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-header"><h3><i class="fas fa-globe"></i> Site Settings</h3></div>
+            <form id="siteSettingsForm" class="content-form">
+              <div class="form-group">
+                <label>Site Name</label>
+                <input type="text" id="siteName" placeholder="Sakito Homes">
+              </div>
+              <div class="form-group">
+                <label>Tagline</label>
+                <input type="text" id="siteTagline" placeholder="Kenya's Trusted Real Estate Agency">
+              </div>
+              <div class="form-group">
+                <label>Logo</label>
+                <div class="logo-upload-area">
+                  <img id="logoPreview" src="../logo.png.jpeg" alt="Logo" class="logo-preview">
+                  <div>
+                    <input type="file" id="logoInput" accept="image/*" hidden>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('logoInput').click()">
+                      <i class="fas fa-upload"></i> Change Logo
+                    </button>
+                    <p class="hint">Current logo shown above</p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Settings</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3><i class="fas fa-shield-alt"></i> Admin Security</h3></div>
+            <form id="passwordForm" class="content-form">
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentPw" placeholder="••••••••" required>
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPw" placeholder="Min. 6 characters" required>
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="confirmPw" placeholder="Repeat new password" required>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-key"></i> Change Password</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3><i class="fas fa-info-circle"></i> System Info</h3></div>
+            <div class="info-table">
+              <div class="info-row"><span>Platform</span><strong>Sakito Homes BnB</strong></div>
+              <div class="info-row"><span>Version</span><strong>1.0.0</strong></div>
+              <div class="info-row"><span>Server</span><strong>Node.js + Express</strong></div>
+              <div class="info-row"><span>Storage</span><strong>Local File System</strong></div>
+              <div class="info-row"><span>Admin User</span><strong>admin</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== PROPERTY MODAL ===== -->
+<div id="propertyModal" class="modal">
+  <div class="modal-backdrop" onclick="Admin.closePropertyModal()"></div>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-header">
+      <h3 id="propModalTitle"><i class="fas fa-building"></i> Add Property</h3>
+      <button class="modal-close" onclick="Admin.closePropertyModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="propertyForm" enctype="multipart/form-data">
+        <input type="hidden" id="propId">
+        <div class="form-tabs">
+          <button type="button" class="ftab active" data-ftab="basic">Basic Info</button>
+          <button type="button" class="ftab" data-ftab="pricing">Pricing</button>
+          <button type="button" class="ftab" data-ftab="details">Details</button>
+          <button type="button" class="ftab" data-ftab="images">Images</button>
+        </div>
+
+        <!-- Basic Info -->
+        <div class="form-tab-pane active" id="ftab-basic">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Property Name *</label>
+              <input type="text" id="propName" placeholder="e.g. Maple Garden Suite" required>
+            </div>
+            <div class="form-group">
+              <label>Location *</label>
+              <input type="text" id="propLocation" placeholder="e.g. Nakuru Town Centre" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Area Code</label>
+              <input type="text" id="propArea" placeholder="e.g. nakuru-town">
+            </div>
+            <div class="form-group">
+              <label>Property Type *</label>
+              <select id="propType" required>
+                <option value="">Select type...</option>
+                <option value="Entire Apartment">Entire Apartment</option>
+                <option value="Entire Villa">Entire Villa</option>
+                <option value="Entire House">Entire House</option>
+                <option value="Private Room">Private Room</option>
+                <option value="Studio">Studio</option>
+                <option value="Entire Cottage">Entire Cottage</option>
+                <option value="Shared Room">Shared Room</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row three-col">
+            <div class="form-group">
+              <label>Max Guests</label>
+              <input type="number" id="propGuests" min="1" max="30" value="2">
+            </div>
+            <div class="form-group">
+              <label>Bedrooms</label>
+              <input type="number" id="propBeds" min="1" max="20" value="1">
+            </div>
+            <div class="form-group">
+              <label>Bathrooms</label>
+              <input type="number" id="propBaths" min="1" max="20" value="1">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Status</label>
+              <select id="propStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Rating (1-5)</label>
+              <input type="number" id="propRating" min="1" max="5" step="0.1" value="4.5">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="propFeatured">
+                <span class="checkmark"></span>
+                Mark as Featured
+              </label>
+            </div>
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="propNew">
+                <span class="checkmark"></span>
+                Mark as New
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="form-tab-pane" id="ftab-pricing">
+          <div class="pricing-note"><i class="fas fa-info-circle"></i> All prices in Kenyan Shillings (KES)</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-moon"></i> Price per Night</label>
+              <div class="input-prefix"><span>KES</span><input type="number" id="propPriceNight" min="0" placeholder="3500"></div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-calendar-week"></i> Price per Week</label>
+              <div class="input-prefix"><span>KES</span><input type="number" id="propPriceWeek" min="0" placeholder="21000"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-calendar-alt"></i> Price per Month</label>
+              <div class="input-prefix"><span>KES</span><input type="number" id="propPriceMonth" min="0" placeholder="70000"></div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-calendar"></i> Price per Year</label>
+              <div class="input-prefix"><span>KES</span><input type="number" id="propPriceYear" min="0" placeholder="750000"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="form-tab-pane" id="ftab-details">
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="propDescription" rows="4" placeholder="Describe the property, its features, and surroundings..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Amenities</label>
+            <div class="amenities-grid" id="amenitiesGrid">
+              <label class="amenity-check"><input type="checkbox" value="WiFi"><i class="fas fa-wifi"></i> WiFi</label>
+              <label class="amenity-check"><input type="checkbox" value="Kitchen"><i class="fas fa-utensils"></i> Kitchen</label>
+              <label class="amenity-check"><input type="checkbox" value="Parking"><i class="fas fa-car"></i> Parking</label>
+              <label class="amenity-check"><input type="checkbox" value="Pool"><i class="fas fa-swimming-pool"></i> Pool</label>
+              <label class="amenity-check"><input type="checkbox" value="AC"><i class="fas fa-snowflake"></i> AC</label>
+              <label class="amenity-check"><input type="checkbox" value="TV"><i class="fas fa-tv"></i> TV</label>
+              <label class="amenity-check"><input type="checkbox" value="Garden"><i class="fas fa-leaf"></i> Garden</label>
+              <label class="amenity-check"><input type="checkbox" value="BBQ"><i class="fas fa-fire"></i> BBQ</label>
+              <label class="amenity-check"><input type="checkbox" value="Fireplace"><i class="fas fa-fire-flame-curved"></i> Fireplace</label>
+              <label class="amenity-check"><input type="checkbox" value="Lake View"><i class="fas fa-water"></i> Lake View</label>
+              <label class="amenity-check"><input type="checkbox" value="Gym"><i class="fas fa-dumbbell"></i> Gym</label>
+              <label class="amenity-check"><input type="checkbox" value="Balcony"><i class="fas fa-door-open"></i> Balcony</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Images -->
+        <div class="form-tab-pane" id="ftab-images">
+          <div class="form-group">
+            <label>Main Image URL</label>
+            <div class="input-with-btn">
+              <input type="text" id="propMainImage" placeholder="https://... or leave empty to use first upload">
+              <button type="button" class="btn btn-outline btn-sm" onclick="Admin.pickImage('propMainImage')">
+                <i class="fas fa-image"></i> Pick
+              </button>
+            </div>
+            <img id="propMainImagePreview" class="img-preview hidden" src="" alt="Preview">
+          </div>
+          <div class="form-group">
+            <label>Upload Property Images</label>
+            <div class="mini-upload-zone" id="propUploadZone">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Drop images or click to browse</p>
+              <input type="file" id="propImageFiles" accept="image/*" multiple hidden>
+            </div>
+          </div>
+          <div id="propImagePreviews" class="prop-image-previews"></div>
+          <div id="existingImages" class="existing-images-grid"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="Admin.closePropertyModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="propSubmitBtn">
+            <i class="fas fa-save"></i> Save Property
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TESTIMONIAL MODAL ===== -->
+<div id="testimonialModal" class="modal">
+  <div class="modal-backdrop" onclick="Admin.closeTestimonialModal()"></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 id="testModalTitle"><i class="fas fa-quote-left"></i> Add Testimonial</h3>
+      <button class="modal-close" onclick="Admin.closeTestimonialModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="testimonialForm">
+        <input type="hidden" id="testId">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="testName" placeholder="e.g. Sarah K." required>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <input type="text" id="testRole" placeholder="e.g. Verified Guest">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Testimonial Text</label>
+          <textarea id="testText" rows="3" placeholder="What did they say?" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="star-rating-input" id="starRatingInput">
+            <button type="button" class="star" data-val="1">★</button>
+            <button type="button" class="star" data-val="2">★</button>
+            <button type="button" class="star" data-val="3">★</button>
+            <button type="button" class="star" data-val="4">★</button>
+            <button type="button" class="star" data-val="5">★</button>
+          </div>
+          <input type="hidden" id="testRating" value="5">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="Admin.closeTestimonialModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== IMAGE PICKER MODAL ===== -->
+<div id="imagePickerModal" class="modal">
+  <div class="modal-backdrop" onclick="Admin.closeImagePicker()"></div>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-header">
+      <h3><i class="fas fa-images"></i> Choose Image</h3>
+      <button class="modal-close" onclick="Admin.closeImagePicker()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="image-picker-toolbar">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="pickerSearch" placeholder="Search images...">
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('pickerUpload').click()">
+          <i class="fas fa-upload"></i> Upload New
+        </button>
+        <input type="file" id="pickerUpload" accept="image/*" multiple hidden>
+      </div>
+      <div id="imagePickerGrid" class="image-picker-grid"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="Admin.closeImagePicker()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONFIRM DIALOG ===== -->
+<div id="confirmDialog" class="modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog modal-sm">
+    <div class="modal-header">
+      <h3 id="confirmTitle"><i class="fas fa-exclamation-triangle"></i> Confirm</h3>
+    </div>
+    <div class="modal-body">
+      <p id="confirmMessage">Are you sure?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="confirmCancel">Cancel</button>
+      <button class="btn btn-danger" id="confirmOk">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

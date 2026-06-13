@@ -1,12 +1,83 @@
 /* ===== HOME.JS — Home page functionality ===== */
 
+let homeFeatured = [];
+
+// Fetch listings from API, fall back to static data
+async function getListings() {
+  try {
+    const res = await fetch('/api/listings');
+    if (!res.ok) throw new Error('API unavailable');
+    return await res.json();
+  } catch {
+    return typeof listingsData !== 'undefined' ? listingsData : [];
+  }
+}
+
+// Fetch content from API, fall back to defaults
+async function getSiteContent() {
+  try {
+    const res = await fetch('/api/content');
+    if (!res.ok) throw new Error('API unavailable');
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+// Apply dynamic content to the homepage
+function applyContent(content) {
+  if (!content) return;
+  const { hero, stats, contact, site } = content;
+
+  if (hero) {
+    const titleEl = document.querySelector('.hero-title, [data-content="hero-title"]');
+    const subtitleEl = document.querySelector('.hero-subtitle, [data-content="hero-subtitle"]');
+    const ctaEl = document.querySelector('.hero-cta, [data-content="hero-cta"]');
+    if (titleEl && hero.title) titleEl.textContent = hero.title;
+    if (subtitleEl && hero.subtitle) subtitleEl.textContent = hero.subtitle;
+    if (ctaEl && hero.ctaText) ctaEl.textContent = hero.ctaText;
+    if (hero.image) {
+      const heroSection = document.querySelector('.hero, .hero-section, [data-hero]');
+      if (heroSection) heroSection.style.backgroundImage = `url('${hero.image}')`;
+    }
+  }
+
+  if (stats && Array.isArray(stats)) {
+    const statEls = document.querySelectorAll('.stat-number[data-target]');
+    statEls.forEach((el, i) => {
+      if (stats[i]) {
+        el.dataset.target = stats[i].value;
+        el.dataset.suffix = stats[i].suffix || '';
+        const labelEl = el.closest('.stat-item')?.querySelector('.stat-label');
+        if (labelEl && stats[i].label) labelEl.textContent = stats[i].label;
+      }
+    });
+  }
+
+  if (contact) {
+    const phoneEls = document.querySelectorAll('[data-contact="phone"]');
+    const emailEls = document.querySelectorAll('[data-contact="email"]');
+    phoneEls.forEach(el => { if (contact.phone) el.textContent = contact.phone; });
+    emailEls.forEach(el => { if (contact.email) el.textContent = contact.email; });
+    const waLinks = document.querySelectorAll('a[href*="wa.me"]');
+    waLinks.forEach(a => { if (contact.whatsapp) a.href = `https://wa.me/${contact.whatsapp}`; });
+  }
+
+  if (site) {
+    const logoEls = document.querySelectorAll('img.logo, .nav-logo img, .site-logo');
+    logoEls.forEach(img => { if (site.logo) img.src = site.logo; });
+  }
+}
+
 // Render featured listings
-function renderFeaturedListings() {
+function renderFeaturedListings(listings) {
   const container = document.getElementById('featuredListings');
   if (!container) return;
-
-  const featured = listingsData.filter(l => l.featured).slice(0, 6);
-
+  const featured = listings.filter(l => l.featured && l.status !== 'inactive').slice(0, 6);
+  if (featured.length === 0) {
+    container.innerHTML = '<p style="text-align:center;color:#777;padding:40px">No featured listings yet.</p>';
+    return;
+  }
   container.innerHTML = featured.map(listing => `
     <div class="listing-card">
       <div class="card-image">
@@ -87,4 +158,8 @@ document.querySelectorAll('.stat-number[data-target]').forEach(el => {
 });
 
 // Init on DOM ready
-document.addEventListener('DOMContentLoaded', renderFeaturedListings);
+document.addEventListener('DOMContentLoaded', async () => {
+  const [listings, content] = await Promise.all([getListings(), getSiteContent()]);
+  applyContent(content);
+  renderFeaturedListings(listings);
+});

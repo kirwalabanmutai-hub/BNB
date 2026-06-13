@@ -1,9 +1,22 @@
 /* ===== LISTINGS.JS — Browse & filter listings ===== */
 
-let filtered = [...listingsData];
+let allListingsData = [];
+let filtered = [];
 let currentView = 'grid';
 let maxPrice = 6500;
 let selectedAmenities = [];
+
+// Fetch from API with fallback
+async function fetchListings() {
+  try {
+    const res = await fetch('/api/listings');
+    if (!res.ok) throw new Error('API unavailable');
+    const data = await res.json();
+    return data.filter(l => l.status !== 'inactive');
+  } catch {
+    return typeof listingsData !== 'undefined' ? listingsData : [];
+  }
+}
 
 function renderListings() {
   const container = document.getElementById('listingsGrid');
@@ -31,6 +44,7 @@ function renderListings() {
         <div class="card-badge">KES ${listing.priceNight.toLocaleString()}/night</div>
         <button class="card-wishlist" aria-label="Save to wishlist"><i class="far fa-heart"></i></button>
         <div class="card-type-tag">${listing.type}</div>
+        ${listing.new ? '<div class="card-new-badge">New</div>' : ''}
       </div>
       <div class="card-body">
         <div class="card-location"><i class="fas fa-location-dot"></i> ${listing.location}</div>
@@ -58,7 +72,7 @@ function applyFilters() {
   const sortVal = document.getElementById('sortSelect')?.value || 'rating';
   const priceMax = parseInt(document.getElementById('priceRange')?.value || maxPrice);
 
-  filtered = listingsData.filter(l => {
+  filtered = allListingsData.filter(l => {
     const matchSearch = !searchVal || l.name.toLowerCase().includes(searchVal) || l.location.toLowerCase().includes(searchVal);
     const matchType = typeChecked.length === 0 || typeChecked.includes(l.type);
     const matchGuests = guestVal === 0 || l.guests >= guestVal;
@@ -67,7 +81,6 @@ function applyFilters() {
     return matchSearch && matchType && matchGuests && matchPrice && matchAmenities;
   });
 
-  // Sort
   filtered.sort((a, b) => {
     if (sortVal === 'price-asc') return a.priceNight - b.priceNight;
     if (sortVal === 'price-desc') return b.priceNight - a.priceNight;
@@ -89,7 +102,7 @@ function resetAllFilters() {
   const guestFilter = document.getElementById('guestFilter');
   if (guestFilter) guestFilter.value = '0';
   selectedAmenities = [];
-  filtered = [...listingsData];
+  filtered = [...allListingsData];
   applyFilters();
 }
 
@@ -105,11 +118,7 @@ document.querySelectorAll('.view-btn').forEach(btn => {
     btn.classList.add('active');
     const grid = document.getElementById('listingsGrid');
     if (!grid) return;
-    if (btn.dataset.view === 'list') {
-      grid.classList.add('list-view');
-    } else {
-      grid.classList.remove('list-view');
-    }
+    grid.classList.toggle('list-view', btn.dataset.view === 'list');
   });
 });
 
@@ -122,24 +131,19 @@ if (priceRange) {
   });
 }
 
-// Sort select
 const sortSelect = document.getElementById('sortSelect');
 if (sortSelect) sortSelect.addEventListener('change', applyFilters);
 
-// Search input
 const searchInput = document.getElementById('searchInput');
 if (searchInput) searchInput.addEventListener('input', applyFilters);
 
-// Checkboxes
 document.querySelectorAll('.type-check, .guest-check').forEach(cb => {
   cb.addEventListener('change', applyFilters);
 });
 
-// Guest filter
 const guestFilter = document.getElementById('guestFilter');
 if (guestFilter) guestFilter.addEventListener('change', applyFilters);
 
-// Amenity tags
 document.querySelectorAll('.amenity-tag').forEach(tag => {
   tag.addEventListener('click', () => {
     tag.classList.toggle('selected');
@@ -153,11 +157,9 @@ document.querySelectorAll('.amenity-tag').forEach(tag => {
   });
 });
 
-// Reset filters button
 const resetBtn = document.getElementById('resetFilters');
 if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
 
-// Mobile filter toggle
 const mobileFilterToggle = document.getElementById('mobileFilterToggle');
 const filterSidebar = document.getElementById('filterSidebar');
 if (mobileFilterToggle && filterSidebar) {
@@ -175,7 +177,11 @@ if (locationParam && searchInput) {
 }
 
 // Init
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   updatePriceDisplay(maxPrice);
+  const container = document.getElementById('listingsGrid');
+  if (container) container.innerHTML = '<div style="text-align:center;padding:60px;color:#777"><i class="fas fa-spinner fa-spin" style="font-size:2rem"></i><p style="margin-top:12px">Loading properties...</p></div>';
+  allListingsData = await fetchListings();
+  filtered = [...allListingsData];
   applyFilters();
 });

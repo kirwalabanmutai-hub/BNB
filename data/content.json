@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "title": "Find Your Perfect Home Away From Home",
+    "subtitle": "Kenya's Trusted Real Estate Agency",
+    "ctaText": "Explore Properties",
+    "ctaLink": "listings.html",
+    "image": ""
+  },
+  "stats": [
+    {
+      "value": "320",
+      "suffix": "+",
+      "label": "Listings"
+    },
+    {
+      "value": "4800",
+      "suffix": "+",
+      "label": "Happy Guests"
+    },
+    {
+      "value": "18",
+      "suffix": "",
+      "label": "Locations"
+    },
+    {
+      "value": "98",
+      "suffix": "%",
+      "label": "Satisfaction"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Sarah K.",
+      "role": "Verified Guest",
+      "text": "Incredible experience! The Lakeview Villa was even better than the photos. The team at Sakito Homes made everything seamless.",
+      "rating": 5,
+      "avatar": ""
+    },
+    {
+      "id": 2,
+      "name": "James M.",
+      "role": "Property Host",
+      "text": "Listing my property with Sakito Homes was the best decision. They handle everything professionally and my bookings increased 3x.",
+      "rating": 5,
+      "avatar": ""
+    },
+    {
+      "id": 3,
+      "name": "Amara N.",
+      "role": "Verified Guest",
+      "text": "Perfect for our family vacation. Clean, beautiful, exactly as described. Will definitely book again!",
+      "rating": 5,
+      "avatar": ""
+    }
+  ],
+  "contact": {
+    "phone": "+254726451414",
+    "email": "info@sakitohomes.co.ke",
+    "address": "Nakuru, Kenya",
+    "whatsapp": "254726451414"
+  },
+  "site": {
+    "name": "Sakito Homes",
+    "tagline": "Kenya's Trusted Real Estate Agency",
+    "logo": ""
+  }
+}
